@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* 구간마다 바뀌는 강조색. @property로 등록해 색이 부드럽게 넘어가게 한다 */
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6fb4ec;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+}
+
+/* 한국산업기술시험원(KTL) CI의 남색 · 파랑을 바탕으로 */
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --color-night: #061726;
+  --color-bg: #0b2338;
+  --color-surface: #0f2a44;
+  --color-raised: #163757;
+  --color-line: #24496d;
+  --color-ink: #eef4fa;
+  --color-sub: #9db4cc;
+  --color-faint: #6c87a3;
+  --color-brand: #6fb4ec;
+  --color-ktl: #1f74ad;
+  --color-x: #fb7185;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-night);
+  }
+  body {
+    margin: 0;
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    word-break: keep-all; /* 한글 낱말 가운데서 줄이 바뀌지 않게 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.deck-canvas {
+  transition: --accent 1.2s ease;
+}
+
+/* 글자 강조: 강조색에서 흰색으로 흐르는 그라데이션 글자 */
+.ink-accent {
+  background-image: linear-gradient(100deg, #ffffff 0%, var(--accent) 55%, color-mix(in oklab, var(--accent) 70%, #a5b4fc) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 아주 옅은 점 격자 배경 */
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
+  background-size: 2.4rem 2.4rem;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 80%);
+}
+
+/* 시연 영상이 판 전체로 커진 동안에는 머리글 · 단계 띠 · 쪽 번호 · 진행 막대를 숨긴다 */
+.deck-canvas [data-chrome],
+.deck-canvas [data-progress] {
+  transition: opacity 0.4s ease;
+}
+.deck-canvas[data-immersive] [data-chrome],
+.deck-canvas[data-immersive] [data-progress] {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-canvas {
+    transition: none;
+  }
+}
