@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061726" />
+    <title>Dr-Link · 유속계 시연 영상</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #061726; overflow: hidden; }
+      video { display: block; width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <video src="./demo.mp4" poster="./poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <script>
+      // 열자마자 재생 · 계속 반복. 한 번 누르거나 F = 전체 화면, 스페이스 = 멈춤 · 재생, R = 처음부터
+      const v = document.querySelector('video');
+      const play = () => v.play().catch(() => undefined);
+      const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())?.catch?.(() => undefined);
+      addEventListener('click', () => { play(); full(); });
+      addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'f') full();
+        if (k === 'r') { v.currentTime = 0; play(); }
+        if (k === ' ') { e.preventDefault(); v.paused ? play() : v.pause(); }
+      });
+      // 화면 보호기 · 절전이 켜지지 않게
+      const awake = () => navigator.wakeLock?.request('screen').catch(() => undefined);
+      awake();
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { awake(); play(); } });
+    </script>
+  </body>
+</html>
