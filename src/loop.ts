@@ -1,4 +1,4 @@
-// 저절로 넘어가는 판(index.html?loop). 영상도 이 시간표로 굽는다. 숫자는 그 동작에 머무는 시간(ms)
+// 발표 영상을 굽는 시간표(tools/film.mjs). 공개 사이트에서는 쓰지 않는다. 숫자는 그 동작에 머무는 시간(ms)
 import { SCRIPT } from './script.ts';
 
 const HOLD: Record<string, number[]> = {

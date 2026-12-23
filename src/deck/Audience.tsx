@@ -58,10 +58,10 @@ export function Audience() {
     };
   }, []);
 
-  // ?loop: 시간표대로 저절로 넘어가고, 끝나면 처음으로 돌아간다
+  // 영상을 구울 때 쓰는 빌드(--mode film)에서만 시간표대로 넘어간다. 공개 사이트는 사람이 눌러야만 넘어간다
   const { index, step, goto } = deck;
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has('loop')) return;
+    if (import.meta.env.MODE !== 'film') return;
     const i = LOOP.findIndex((l) => l.index === index && l.step === step);
     const next = LOOP[(i + 1) % LOOP.length];
     const t = window.setTimeout(() => goto(next.index, next.step), LOOP[i].ms);

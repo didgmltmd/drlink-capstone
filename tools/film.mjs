@@ -1,4 +1,4 @@
-// ?loop 판을 가짜 시계로 한 프레임씩 구워 이어 도는 영상을 만든다(실시간 녹화가 아니라 떨림 · 빠진 프레임이 없다).
+// 먼저 npm run build:film. 저절로 넘어가는 판(dist-film)을 가짜 시계로 한 프레임씩 구워 이어 도는 영상을 만든다(실시간 녹화가 아니라 떨림 · 빠진 프레임이 없다).
 // 두 번째 바퀴를 굽기 때문에 끝 프레임이 첫 프레임으로 그대로 이어진다.
 // 사용: node tools/film.mjs [fps=60] [나눠 굽기=5]   ·   node tools/film.mjs --stills 4.2,9 → scratch 에 확인용 그림
 import { spawn } from 'node:child_process';
@@ -78,7 +78,7 @@ async function open() {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => console.log('  ! ', e.message));
   await page.addInitScript(fakeClock);
-  await page.goto(`${pathToFileURL(join(root, 'dist/index.html')).href}?loop`);
+  await page.goto(`${pathToFileURL(join(root, 'dist-film/index.html')).href}`);
   await page.waitForSelector('[data-slide]');
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   return { page, cdp: await ctx.newCDPSession(page) };
